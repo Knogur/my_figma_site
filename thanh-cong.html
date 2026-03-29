@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thành Công - Giày Dép</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:    #3A7D44;
+      --green-dk: #315C2B;
+      --red:      #EE0A0A;
+      --white:    #FFFFFF;
+      --gray-bg:  #f5f5f5;
+      --price-old:#999;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #fff;
+      color: #000;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .header-top {
+      height: 100px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      padding: 0 64px;
+      border-bottom: 1px solid #eee;
+    }
+    .logo {
+      width: 56px; height: 56px;
+      background: #2a3d2a; border-radius: 6px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      flex-shrink: 0; gap: 2px;
+    }
+    .logo svg { width: 32px; height: 28px; }
+    .logo-text { color:#fff; font-size:10px; font-weight:700; letter-spacing:2px; }
+
+    .brand-wrap { flex:1; display:flex; justify-content:center; }
+    .brand-name {
+      font-size: 50px; line-height: 110%;
+      font-family: 'Monoton', cursive;
+      letter-spacing: 0px;
+      color: var(--green-dk);
+    }
+
+    .header-icons { display:flex; gap:18px; flex-shrink:0; }
+    .header-icons button {
+      background:none; border:none; cursor:pointer;
+      position:relative; color:#333;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .header-icons svg { width:26px; height:26px; stroke-width:1.8; }
+    .cart-badge {
+      position:absolute; top:-3px; right:-5px;
+      background:var(--green-dk); color:#fff;
+      font-size:9px; font-weight:700;
+      width:15px; height:15px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /*  NAVBAR */
+    .navbar { background:var(--green-dk); display:flex; justify-content:center; }
+    .navbar a {
+      color:#fff; text-decoration:none;
+      font-size:16px; font-weight:400;
+      padding:12px 48px; display:block;
+      transition:background 0.2s;
+    }
+    .navbar a.active { font-weight:700; }
+
+    /* HERO */
+    .hero {
+      width:1080px; height:441px;
+      display:flex;
+    }
+    .hero-side {
+      flex:1; display:flex;
+      align-items:center; justify-content:center;
+      font-size:13px; color:#bbb;
+    }
+    .hero-side:first-child { background:linear-gradient(135deg,#f5ede4,#e8ddd2); }
+    .hero-side:last-child  { background:linear-gradient(135deg,#ede8e0,#d8d0c5); }
+
+    /*  FLASH SALE  */
+    .flash-sale-bar {
+      padding:12px 64px;
+      border-bottom:2px solid var(--green);
+    }
+    .flash-sale-bar span { font-size:14px; font-weight:700; }
+
+    /* SECTION  */
+    .section { padding:0 64px 36px; }
+
+    .section-header {
+      display:flex; align-items:center;
+      justify-content:space-between;
+      padding:20px 0 16px;
+    }
+    .section-title {
+      font-size:17px; font-weight:700;
+      color:var(--green-dk);
+      text-align:center; flex:1;
+    }
+    .view-all {
+      font-size:13px; color:#000;
+      text-decoration:none; white-space:nowrap;
+    }
+
+    /*  PRODUCT GRID */
+    .product-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:space-between; }
+
+    .product-card {
+      width:210px; height:257px;
+      border:2px solid rgba(58, 125, 68, 0.5); border-radius:2px;
+      overflow:hidden; position:relative;
+      background:var(--white); cursor:pointer;
+      flex-shrink:0;
+      transition:box-shadow 0.2s, transform 0.2s;align-items:center;
+    }
+    .badge-sale {
+      position:absolute; top:8px; left:8px;
+      background:var(--red); color:#fff;
+      font-size:11px; font-weight:700;
+      padding:2px 7px; border-radius:3px; z-index:2;
+    }
+
+    .product-img {
+      width:210px; height:188px;
+      background:var(--gray-bg);
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .product-img img { width:100%; height:100%; object-fit:cover; }
+    .product-img svg { width:90px; height:60px; opacity:0.2; }
+
+    .product-info { padding:8px 10px 0; }
+    .product-name {
+      text-align: center;
+      font-size:16px; font-weight:600;
+      margin-bottom:5px; color:#000;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .product-price { justify-content:center; display:flex; align-items:center; gap:8px; }
+    .price-old { font-size:12px; color:var(--price-old); text-decoration:line-through; }
+    .price-new { font-size:15px; font-weight:700; color:var(--red); }
+
+    /* Divider giữa các section */
+    .section-divider { height:100px; }
+    .section-divider2 { height:5px; }
+
+
+    /*  FOOTER  */
+    footer {
+      background:#f7f7f7;
+      border-top:1px solid #e0e0e0;
+      padding:28px 64px;
+      margin-top:16px;
+    }
+    .footer-inner {
+      max-width:1280px; margin:0 auto;
+      display:flex; align-items:center; gap:40px;
+    }
+    .footer-logo {
+      display:flex; align-items:center; gap:12px; flex-shrink:0;
+    }
+    .footer-logo-box {
+      width:42px; height:42px;
+      background:#2a3d2a; border-radius:5px;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:1px;
+    }
+    .footer-logo-box svg { width:26px; height:22px; }
+    .footer-logo-box span { color:#fff; font-size:8px; font-weight:700; letter-spacing:2px; }
+    .footer-brand { font-size:15px; font-weight:700; color:#222; }
+
+    .footer-col { display:flex; flex-direction:column; gap:6px; }
+    .footer-col-title { font-size:13px; font-weight:700; color:#222; }
+    .footer-col p { font-size:13px; color:#555; }
+
+    .footer-social {
+      margin-left:auto;
+      display:flex; gap:14px; align-items:center;
+    }
+    .footer-social a {
+      color:#444; display:flex;
+      align-items:center; justify-content:center;
+      transition:color 0.2s;
+    }
+    .footer-social svg { width:22px; height:22px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!--  HEADER  -->
+  <header class="header-top">
+    <div class="logo">
+      <img src = "logo/logo.png" alt="Logo" style="width:70px; height:70px; border-radius:5px"/>
+      </svg>
+    </div>
+    <div class="brand-wrap">
+      <span class="brand-name">THÀNH CÔNG</span>
+    </div>
+    <div class="header-icons">
+      <button title="Tìm kiếm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button title="Giỏ hàng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!--  NAVBAR  -->
+  <nav class="navbar">
+    <a href="#" class="active">Trang Chủ</a>
+    <a href="#">Nam</a>
+    <a href="#">Nữ</a>
+    <a href="#">Trẻ Em</a>
+  </nav>
+  <div class="section-divider2"></div>
+  <!--  HERO BANNER  -->
+  <div class="hero">
+    <img src = "thumbnail/thumnail.jpg" alt="Banner" style="width:100%; height:100%; object-fit:cover;"/>
+  </div>
+
+  <!--  FLASH SALE -->
+  <div class="flash-sale-bar">
+    <span>FLASH SALE | GIẢM LÊN ĐẾN 50%</span>
+  </div>
+
+  <!--SẢN PHẨM GIÀY NAM-->
+  <div class="section">
+    <div class="section-header">
+      <div style="width:80px"></div>
+      <h2 class="section-title">Sản Phẩm Giày Nam Mới Nhất</h2>
+      <a href="#" class="view-all">Xem tất cả</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="GiàyNam/IMG_2931.jpg" alt="Giày Cổ Điển ZH11">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Cổ Điển ZH11</div>
+          <div class="product-price">
+            <span class="price-old">1.990.000đ</span>
+            <span class="price-new">990.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="GiàyNam/_MG_0472.JPG" alt = "Giày HB48">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày HB48</div>
+          <div class="product-price">
+            <span class="price-old">1.990.000đ</span>
+            <span class="price-new">950.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src = "GiàyNam/_MG_0420.jpeg" alt="Giày Tây TH33">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Tây TH33</div>
+          <div class="product-price">
+            <span class="price-old">1.790.000đ</span>
+            <span class="price-new">890.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="GiàyNam/IMG_2931.jpg" alt="Giày Cổ Điển ZH11">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Tây TB31</div>
+          <div class="product-price">
+            <span class="price-old">1.590.000đ</span>
+            <span class="price-new">790.000đ</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SẢN PHẨM GIÀY NỮ -->
+  <div class="section">
+    <div class="section-header">
+      <div style="width:80px"></div>
+      <h2 class="section-title">Sản Phẩm Giày Nữ Mới Nhất</h2>
+      <a href="#" class="view-all">Xem tất cả</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaynu/nu1.jpg" alt="Giày Nữ Da Mũi Nhọn">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Nữ Da Mũi Nhọn</div>
+          <div class="product-price">
+            <span class="price-old">1.100.000đ</span>
+            <span class="price-new">550.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaynu/nu2.jpg" alt="Giày Bệt Cao Cấp">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Bệt Cao Cấp</div>
+          <div class="product-price">
+            <span class="price-old">1.390.000đ</span>
+            <span class="price-new">690.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaynu/nu3.jpg" alt="Giày Da Cắt Lazer">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Da Cắt Lazer</div>
+          <div class="product-price">
+            <span class="price-old">1.590.000đ</span>
+            <span class="price-new">790.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaynu/nu4.jpg" alt="Giày Tây Quý Phái">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Tây Quý Phái</div>
+          <div class="product-price">
+            <span class="price-old">990.000đ</span>
+            <span class="price-new">450.000đ</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SẢN PHẨM GIÀY TRẺ EM -->
+  <div class="section">
+    <div class="section-header">
+      <div style="width:80px"></div>
+      <h2 class="section-title">Sản Phẩm Giày Trẻ Em  Mới  Nhất</h2>
+      <a href="#" class="view-all">Xem tất cả</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaytreem/1.JPG" alt="Giày Sandal Sporty">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Sandal Sporty</div>
+          <div class="product-price">
+            <span class="price-old">890.000đ</span>
+            <span class="price-new">450.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaytreem/2.JPG" alt="Giày Sandal Thời Thượng">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Sandal Thời Thượng</div>
+          <div class="product-price">
+            <span class="price-old">890.000đ</span>
+            <span class="price-new">690.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaytreem/3.JPG" alt="Giày Cúp Bê">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Cúp Bê</div>
+          <div class="product-price">
+            <span class="price-old">890.000đ</span>
+            <span class="price-new">450.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-sale">50%</span>
+        <div class="product-img">
+          <img src="giaytreem/4.JPG" alt="Giày Cúp Bê Da Bóng">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Giày Cúp Bê Da Bóng</div>
+          <div class="product-price">
+            <span class="price-old">890.000đ</span>
+            <span class="price-new">450.000đ</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER  -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-box">
+      <img src = "logo/logo.png" alt="Logo" style="width:70px; height:70px; border-radius:5px;"/>
+      </div>
+      <span class="footer-brand">Thành Công</span>
+    </div>
+
+    <div class="footer-col" style="margin-left:32px;">
+      <span class="footer-col-title">Địa Chỉ</span>
+    </div>
+
+    <div class="footer-col" style="margin-left:32px;">
+      <span class="footer-col-title">Liên Hệ</span>
+      <p>Hotline: 0325355405</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="#" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="4"/>
+          <line x1="8" y1="11" x2="8" y2="16"/>
+          <line x1="8" y1="8" x2="8" y2="8.5"/>
+          <path d="M12 11v5M12 14a3 3 0 016 0v2"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
